@@ -55,7 +55,7 @@ export async function searchNhentai(
 ): Promise<GalleryResponse | null> {
   if (query instanceof Array) query = query.join(" ");
 
-  const url = new URL("/api/nhentai/search", window.location.origin);
+  const url = new URL("api/nhentai/search", window.location.href);
   const params: Record<string, string> = { query: query };
 
   if (sort) params["sort"] = sort;
@@ -82,7 +82,7 @@ export async function randomNhentai(
     blacklist = (blacklist as GalleryItem[]).map(item => item.id);
   }
 
-  const url = new URL("/api/nhentai/random", window.location.origin);
+  const url = new URL("api/nhentai/random", window.location.href);
   const params: Record<string, string> = { query: query };
 
   if (sort) params["sort"] = sort;
